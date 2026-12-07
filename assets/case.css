@@ -431,26 +431,30 @@ a { color: inherit; text-decoration: none; }
 }
 
 
-/* Header: tags + title on the left, intro on the right */
+/* Header: title on the left, intro on the right */
+
 .case-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 40px;
 }
+
 .case-header__main {
   display: flex;
   flex-direction: column;
   gap: 20px;
   flex: 0 1 656px;
 }
+
 .case-title {
   margin: 0;
   font-weight: 500;
   font-size: 56px;
   line-height: 1.3;
-  letter-spacing: -1.12px;
+  letter-spacing: -0.01em;
 }
+
 .case-intro,
 .case-chapter__body p {
   margin: 0;
@@ -459,6 +463,7 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.58;
   letter-spacing: -0.18px;
 }
+
 .case-intro {
   display: flex;
   flex-direction: column;
@@ -466,10 +471,13 @@ a { color: inherit; text-decoration: none; }
   flex: 0 1 539px;
   padding-top: 12px;
 }
+
 .case-intro p {
   margin: 0;
 }
+
 /* Large standalone line that closes a chapter */
+
 .case-statement {
   max-width: 900px;
   margin: 120px 0 0;
@@ -477,11 +485,15 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.25;
   letter-spacing: -1.68px;
 }
+
 /* Right-column text that continues a chapter after a full-width block */
+
 .case-chapter.case-chapter--continued {
   margin-top: 80px;
 }
+
 /* Press logos (Figma "Section 1"): TV row above, magazines below, centred */
+
 .case-press {
   --logo-scale: 1;
   display: flex;
@@ -491,6 +503,7 @@ a { color: inherit; text-decoration: none; }
   margin-top: 120px;
   padding: 80px 0;
 }
+
 .case-press__row {
   display: flex;
   flex-wrap: wrap;
@@ -501,25 +514,31 @@ a { color: inherit; text-decoration: none; }
   padding: 0;
   list-style: none;
 }
+
 .case-press__row:first-child {
   column-gap: 26px;
 }
+
 .case-press__row li {
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
 .case-press__row img {
   width: calc(var(--logo-w) * var(--logo-scale));
   height: calc(var(--logo-h) * var(--logo-scale));
 }
+
 /* Short list inside a chapter (e.g. "The Experience") */
+
 .case-list {
   margin: 0;
   padding: 0;
   list-style: none;
   border-bottom: 1px solid var(--case-rule);
 }
+
 .case-list li {
   padding: 14px 0;
   border-top: 1px solid var(--case-rule);
@@ -527,7 +546,9 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.4;
   letter-spacing: -0.18px;
 }
+
 /* Bullet-point version of the list: same text as the body, no dividing lines */
+
 .case-list.case-list--bullets {
   display: flex;
   flex-direction: column;
@@ -537,23 +558,29 @@ a { color: inherit; text-decoration: none; }
   list-style: disc;
   color: var(--color-body);
 }
+
 .case-list.case-list--bullets li {
   padding: 0 0 0 4px;
   border-top: 0;
   line-height: 1.58;
 }
+
 .case-list.case-list--bullets li::marker {
   color: var(--color-accent);
 }
+
 /* Media placeholders: put an <img>/<video> inside .case-media */
+
 .case-figure {
   margin: 0;
 }
+
 .case-media {
   overflow: hidden;
   aspect-ratio: 1360 / 720;
   background: var(--case-media-bg);
 }
+
 .case-media > img,
 .case-media > video {
   display: block;
@@ -561,16 +588,27 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   object-fit: cover;
 }
+
 .case-figure--hero {
   margin-top: 72px;
 }
+
 .case-figure--full {
   margin-top: 120px;
 }
+
+/* Full-width images stacked as one set (case-study.js `stack: true`) */
+
+.case-figure.case-figure--stacked {
+  margin-top: 12px;
+}
+
 /* A full-width image straight after the colour palette sits close to it, as one block */
+
 .case-palette + .case-figure--full {
   margin-top: 12px;
 }
+
 .case-caption {
   margin-top: 16px;
   color: var(--color-muted);
@@ -578,30 +616,39 @@ a { color: inherit; text-decoration: none; }
   font-size: 14px;
   letter-spacing: 0.14px;
 }
+
 .case-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 120px;
 }
+
 /* Edge-to-edge image: spans the full sheet width, ignoring the side margins
    (at a 1440px window it shows at the Figma frame's exact 1440px width) */
+
 .case-figure--bleed {
   margin-right: calc(var(--gutter) * -1);
   margin-left: calc(var(--gutter) * -1);
 }
+
 /* Edge-to-edge pair: two images spanning the full sheet width */
+
 .case-pair--bleed {
   gap: 16px;
   margin-right: calc(var(--gutter) * -1);
   margin-left: calc(var(--gutter) * -1);
 }
+
 /* Back-to-back edge-to-edge slides sit close together */
+
 .case-figure--bleed + .case-pair.case-pair--bleed,
 .case-figure--bleed + .case-figure--bleed {
   margin-top: 16px;
 }
+
 /* Colour palette (Figma 19:864): 652 / 318 / 318 columns, 1320 x 400 at design size */
+
 .case-palette {
   display: grid;
   grid-template-columns: 652fr 318fr 318fr;
@@ -609,15 +656,18 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 1320 / 400;
   margin-top: 120px;
 }
+
 .case-figure--full + .case-palette,
 .case-pair + .case-palette {
   margin-top: 12px;
 }
+
 .case-palette__stack {
   display: grid;
   grid-template-rows: 1fr 1fr;
   gap: 16px;
 }
+
 .swatch {
   position: relative;
   display: flex;
@@ -628,50 +678,63 @@ a { color: inherit; text-decoration: none; }
   border-radius: 0;
   font-family: var(--font-sans);
 }
+
 .swatch--bottom {
   justify-content: flex-end;
 }
+
 .swatch__name,
 .swatch__hex {
   margin: 0;
   line-height: 22.4px;
 }
+
 .swatch__name {
   color: #fff;
   font-weight: 600;
   font-size: 24px;
   letter-spacing: -0.48px;
 }
+
 .swatch__hex {
   font-weight: 500;
   font-size: 18px;
   letter-spacing: -0.36px;
 }
+
 /* Grid of landscape cards (e.g. Glint's stat cards, 652 x 400 each) */
+
 .case-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 120px;
 }
+
 .case-media.case-media--card {
   aspect-ratio: 652 / 400;
 }
+
 /* A pair directly under a full-width image reads as one block */
+
 .case-figure--full + .case-pair {
   margin-top: 12px;
 }
+
 .case-pair .case-media {
   aspect-ratio: var(--pair-ratio, 674 / 720);
 }
+
 /* Product strip (Figma "Frame 296"): cards keep their Figma proportions and
    scale with the frame's height (--u = 1 at the 720px design height). */
+
 .case-media.case-shop {
   container-type: size;
   display: flex;
   align-items: center;
   background: #fff;
 }
+
 .case-shop__track {
   --u: calc(100cqh / 720);
   display: flex;
@@ -680,14 +743,17 @@ a { color: inherit; text-decoration: none; }
   animation: shop-scroll 48s linear infinite;
   animation-delay: -4s;
 }
+
 .case-shop:hover .case-shop__track {
   animation-play-state: paused;
 }
+
 @keyframes shop-scroll {
   to {
     transform: translateX(-50%);
   }
 }
+
 .shop-card {
   display: flex;
   flex-direction: column;
@@ -696,17 +762,20 @@ a { color: inherit; text-decoration: none; }
   font-family: "Barlow", var(--font-sans);
   font-weight: 500;
 }
+
 .shop-card__media {
   position: relative;
   min-height: calc(452 * var(--u));
   overflow: hidden;
   background: #faf5f2;
 }
+
 .shop-card__frame {
   position: relative;
   height: calc(406 * var(--u));
   overflow: hidden;
 }
+
 .shop-card__box {
   position: absolute;
   top: calc(50% + 17 * var(--u));
@@ -716,10 +785,12 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   transform: translate(-50%, -50%);
 }
+
 .shop-card__box img {
   position: absolute;
   max-width: none;
 }
+
 .shop-card__cta {
   position: absolute;
   right: 0;
@@ -737,14 +808,17 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(100%);
   transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .shop-card:hover .shop-card__cta {
   opacity: 1;
   transform: none;
 }
+
 .shop-card__name,
 .shop-card__price {
   margin: 0;
 }
+
 .shop-card__name {
   margin-top: calc(20 * var(--u));
   color: #727272;
@@ -753,6 +827,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: calc(0.96 * var(--u));
   text-transform: uppercase;
 }
+
 .shop-card__price {
   margin-top: calc(4 * var(--u));
   color: #272727;
@@ -760,6 +835,7 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.6;
   letter-spacing: calc(0.78 * var(--u));
 }
+
 @media (prefers-reduced-motion: reduce) {
   .case-media.case-media--pan > img {
     animation: none;
@@ -773,7 +849,9 @@ a { color: inherit; text-decoration: none; }
     animation: none;
   }
 }
+
 /* Small mono label used for chapter numbers, gallery, credits */
+
 .case-kicker {
   margin: 0;
   color: var(--color-accent);
@@ -784,44 +862,77 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.32px;
   text-transform: uppercase;
 }
-/* Chapters: number + heading left, copy right (same columns as the header) */
+
+
+.case-credits dt {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.14px;
+  text-transform: uppercase;
+}
+
+
+.case-credits dd {
+  margin: 8px 0 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Chapters (Figma 202:2907): number + heading beside the copy, the pair centred on the page */
+
 .case-chapter {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: flex-start;
-  gap: 40px;
+  gap: 72px;
   margin-top: 160px;
 }
+
+/* 375px wide, or wider when a single word of the heading needs it */
+
 .case-chapter__head {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  flex: 0 1 656px;
+  flex: none;
+  width: min-content;
+  min-width: 375px;
 }
+
 .case-chapter__title {
   margin: 0;
-  font-weight: 400;
-  font-size: 40px;
-  line-height: 1.3;
-  letter-spacing: -0.8px;
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 60px;
+  letter-spacing: -2.8px;
 }
+
 .case-chapter__body {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  flex: 0 1 539px;
-  padding-top: 40px;
+  gap: 28px;
+  flex: 0 1 537px;
 }
+
+.case-chapter__body p {
+  color: var(--color-body);
+  line-height: 28.44px;
+}
+
 /* Gallery carousel with counter */
+
 .case-carousel {
   margin-top: 160px;
 }
+
 .case-carousel__bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
 }
+
 .case-carousel__controls {
   display: flex;
   align-items: center;
@@ -829,10 +940,12 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--font-mono);
   font-size: 16px;
 }
+
 .case-carousel__count {
   margin-right: 12px;
   color: var(--color-muted);
 }
+
 .case-carousel__btn {
   width: 44px;
   height: 44px;
@@ -844,10 +957,12 @@ a { color: inherit; text-decoration: none; }
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
+
 .case-carousel__btn:hover,
 .case-carousel__btn:focus-visible {
   background: var(--color-dot-muted);
 }
+
 .case-carousel__track {
   display: flex;
   gap: 12px;
@@ -859,27 +974,34 @@ a { color: inherit; text-decoration: none; }
   scrollbar-width: none;
   list-style: none;
 }
+
 .case-carousel__track::-webkit-scrollbar {
   display: none;
 }
+
 .case-carousel__slide {
   flex: 0 0 min(900px, 80%);
   scroll-snap-align: start;
 }
+
 .case-carousel__slide .case-media {
   aspect-ratio: 900 / 600;
 }
+
 /* Client quote */
+
 .case-quote {
   max-width: 1100px;
   margin: 160px 0 0;
 }
+
 .case-quote p {
   margin: 0;
   font-size: 56px;
   line-height: 1.25;
   letter-spacing: -1.68px;
 }
+
 .case-quote footer {
   margin-top: 32px;
   color: var(--color-muted);
@@ -888,7 +1010,9 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.16px;
   text-transform: uppercase;
 }
+
 /* Results */
+
 .case-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -897,6 +1021,7 @@ a { color: inherit; text-decoration: none; }
   padding: 0;
   list-style: none;
 }
+
 .case-stats li {
   display: flex;
   flex-direction: column;
@@ -904,27 +1029,34 @@ a { color: inherit; text-decoration: none; }
   padding-top: 20px;
   border-top: 1px solid var(--case-rule);
 }
+
 .case-stats strong {
   font-weight: 400;
   font-size: 80px;
   line-height: 1;
   letter-spacing: -3.2px;
 }
+
 .case-stats span {
   color: var(--color-muted);
   font-size: 18px;
 }
+
 /* Credits */
+
 .case-credits {
   margin-top: 160px;
 }
+
 .case-credits__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px 12px;
   margin: 24px 0 0;
 }
+
 /* Next project */
+
 .case-next {
   display: flex;
   flex-direction: column;
@@ -933,6 +1065,7 @@ a { color: inherit; text-decoration: none; }
   padding: 80px var(--gutter) 96px;
   border-top: 1px solid var(--case-rule);
 }
+
 .case-next__title {
   display: block;
   font-family: var(--font-display);
@@ -941,6 +1074,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.04em;
   transition: color 0.2s ease;
 }
+
 .case-next__title img {
   display: inline-block;
   width: 0.35em;
@@ -949,19 +1083,215 @@ a { color: inherit; text-decoration: none; }
   vertical-align: 0.1em;
   transition: transform 0.3s var(--ease-out);
 }
+
 .case-next:hover .case-next__title,
 .case-next:focus-visible .case-next__title {
   color: var(--color-accent);
 }
+
 .case-next:hover .case-next__title img,
 .case-next:focus-visible .case-next__title img {
   transform: translate(6px, -6px);
 }
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .case-header,
+  .case-chapter {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .case-header__main,
+  .case-intro,
+  .case-chapter__head,
+  .case-chapter__body {
+    flex: none;
+  }
+
+  .case-intro,
+  .case-chapter__body {
+    padding-top: 0;
+  }
+
+  .case-title {
+    font-size: clamp(32px, 8vw, 56px);
+    letter-spacing: -0.01em;
+  }
+
+  .case-intro,
+  .case-chapter__body p {
+    font-size: 16px;
+  }
+
+  .case-figure--hero {
+    margin-top: 40px;
+  }
+
+  .case-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .case-figure--full,
+  .case-pair,
+  .case-chapter,
+  .case-carousel,
+  .case-quote,
+  .case-credits {
+    margin-top: 88px;
+  }
+
+  
+  .case-credits__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-chapter__head {
+    width: auto;
+    min-width: 0;
+  }
+
+  .case-chapter__title {
+    font-size: clamp(32px, 8vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -0.05em;
+  }
+
+  .case-chapter__body p {
+    line-height: 1.58;
+  }
+
+  .case-pair,
+  .case-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Palette on phones: orange across the top, mint beside the stacked pair */
+
+  .case-palette {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 180px 260px;
+    gap: 12px;
+    aspect-ratio: auto;
+  }
+
+  .case-palette .swatch:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .case-palette__stack {
+    gap: 12px;
+  }
+
+  .swatch {
+    gap: 8px;
+    padding: 20px;
+  }
+
+  .swatch__name {
+    font-size: 18px;
+  }
+
+  .swatch__hex {
+    font-size: 14px;
+  }
+
+  /* Edge-to-edge images can be taller on phones, cropped around a focal point */
+
+  .case-media.case-media--mobile-crop {
+    aspect-ratio: auto !important;
+    height: var(--m-height);
+  }
+
+  .case-media--mobile-crop > img {
+    object-position: var(--m-position);
+  }
+
+  /* Slowly pan from the left edge to the right edge and back */
+
+  .case-media--pan > img {
+    animation: case-pan 14s ease-in-out infinite alternate;
+  }
+
+  @keyframes case-pan {
+    0%, 12% {
+      object-position: 0% 50%;
+    }
+
+    88%, 100% {
+      object-position: 100% 50%;
+    }
+  }
+
+  .case-cards {
+    margin-top: 88px;
+  }
+
+  .case-quote p,
+  .case-statement {
+    font-size: clamp(28px, 7vw, 56px);
+    letter-spacing: -0.03em;
+  }
+
+  .case-statement {
+    margin-top: 72px;
+  }
+
+  .case-list li {
+    font-size: 16px;
+  }
+
+  /* Product strip on phones: a shorter frame sized so two cards fit across
+     (two cards + gap = 686 design px against the 720 design height). Capped on
+     wider screens so the strip doesn't grow too tall. */
+
+  .case-media.case-shop {
+    aspect-ratio: auto;
+    height: min(440px, calc((100vw - 2 * var(--gutter)) * 720 / 686));
+  }
+
+  .case-press {
+    --logo-scale: 0.72;
+    gap: 48px;
+    margin-top: 72px;
+    padding: 48px 0;
+  }
+
+  .case-press__row {
+    gap: 28px 32px;
+  }
+
+  .case-chapter.case-chapter--continued {
+    margin-top: 48px;
+  }
+
+  .case-chapter--continued .case-chapter__head {
+    display: none;
+  }
+
+  .case-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .case-stats strong {
+    font-size: 56px;
+  }
+
+  .case-next {
+    margin-top: 88px;
+    padding: 56px var(--gutter) 72px;
+  }
+}
+
 /* Title card (Nookly): a 1440 × 825 Figma frame that scales with the page.
    --u is one Figma pixel at the current width. */
+
 .case-banner {
   container-type: inline-size;
 }
+
 .case-banner__frame {
   --u: calc(100cqw / 1440);
   position: relative;
@@ -969,6 +1299,7 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 1440 / 825;
   background: #fefcf7;
 }
+
 .case-banner__title {
   position: absolute;
   top: calc(254 * var(--u));
@@ -984,6 +1315,7 @@ a { color: inherit; text-decoration: none; }
   text-align: center;
   transform: translateX(-50%);
 }
+
 .case-banner__sticker {
   position: absolute;
   top: calc(var(--y) * var(--u));
@@ -992,6 +1324,7 @@ a { color: inherit; text-decoration: none; }
   height: calc(var(--h) * var(--u));
   transform: translate(-50%, -50%) var(--t);
 }
+
 .case-banner__sticker img {
   position: absolute;
   top: 0;
@@ -1000,194 +1333,6 @@ a { color: inherit; text-decoration: none; }
   width: var(--iw);
   height: var(--ih);
   max-width: none;
-}
-/* Claremont Amany DNA frame (Figma 84:11062, 674 × 720). --u is one Figma pixel.
-   The helix is pre-flattened onto the navy, so the grid is laid over it with
-   "lighten": grid lines show on the navy and disappear behind the brighter helix. */
-.case-dna {
-  --u: calc(100cqw / 674);
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  container-type: inline-size;
-  background: #032449;
-}
-.case-dna > img {
-  position: absolute;
-  display: block;
-  max-width: none;
-}
-.case-dna__helix {
-  top: calc(362.77 * var(--u));
-  left: calc(341.56 * var(--u));
-  width: calc(1120 * var(--u));
-  height: calc(972.6 * var(--u));
-  transform: translate(-50%, -50%) rotate(-45deg);
-  animation: dna-drift 9s ease-in-out infinite alternate;
-  will-change: transform;
-}
-.case-dna__grid {
-  top: calc(-665 * var(--u));
-  left: calc(-285.22 * var(--u));
-  width: calc(2868.5 * var(--u));
-  height: calc(1433.06 * var(--u));
-  mix-blend-mode: lighten;
-  pointer-events: none;
-}
-/* The helix slides gently along its own axis, turning and swelling slightly */
-@keyframes dna-drift {
-  from {
-    transform: translate(-50%, -50%) rotate(-46deg) translateX(calc(-22 * var(--u))) scale(1);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(-44deg) translateX(calc(22 * var(--u))) scale(1.04);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .case-dna__helix {
-    animation: none;
-  }
-}
-@media (max-width: 900px) {
-  .case-header,
-  .case-chapter {
-    flex-direction: column;
-    gap: 24px;
-  }
-  .case-header__main,
-  .case-intro,
-  .case-chapter__head,
-  .case-chapter__body {
-    flex: none;
-  }
-  .case-intro,
-  .case-chapter__body {
-    padding-top: 0;
-  }
-  .case-title {
-    font-size: clamp(32px, 8vw, 56px);
-    letter-spacing: -0.02em;
-  }
-  .case-intro,
-  .case-chapter__body p {
-    font-size: 16px;
-  }
-  .case-figure--hero {
-    margin-top: 40px;
-  }
-  .case-media {
-    aspect-ratio: 4 / 3;
-  }
-  .case-figure--full,
-  .case-pair,
-  .case-chapter,
-  .case-carousel,
-  .case-quote,
-  .case-credits {
-    margin-top: 88px;
-  }
-  .case-credits__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .case-chapter__title {
-    font-size: clamp(28px, 6vw, 40px);
-  }
-  .case-pair,
-  .case-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  /* Palette on phones: orange across the top, mint beside the stacked pair */
-  .case-palette {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 180px 260px;
-    gap: 12px;
-    aspect-ratio: auto;
-  }
-  .case-palette .swatch:first-child {
-    grid-column: 1 / -1;
-  }
-  .case-palette__stack {
-    gap: 12px;
-  }
-  .swatch {
-    gap: 8px;
-    padding: 20px;
-  }
-  .swatch__name {
-    font-size: 18px;
-  }
-  .swatch__hex {
-    font-size: 14px;
-  }
-  /* Edge-to-edge images can be taller on phones, cropped around a focal point */
-  .case-media.case-media--mobile-crop {
-    aspect-ratio: auto !important;
-    height: var(--m-height);
-  }
-  .case-media--mobile-crop > img {
-    object-position: var(--m-position);
-  }
-  /* Slowly pan from the left edge to the right edge and back */
-  .case-media--pan > img {
-    animation: case-pan 14s ease-in-out infinite alternate;
-  }
-  .case-cards {
-    margin-top: 88px;
-  }
-  .case-quote p,
-  .case-statement {
-    font-size: clamp(28px, 7vw, 56px);
-    letter-spacing: -0.03em;
-  }
-  .case-statement {
-    margin-top: 72px;
-  }
-  .case-list li {
-    font-size: 16px;
-  }
-  /* Product strip on phones: a shorter frame sized so two cards fit across
-     (two cards + gap = 686 design px against the 720 design height). Capped on
-     wider screens so the strip doesn't grow too tall. */
-  .case-media.case-shop {
-    aspect-ratio: auto;
-    height: min(440px, calc((100vw - 2 * var(--gutter)) * 720 / 686));
-  }
-  .case-press {
-    --logo-scale: 0.72;
-    gap: 48px;
-    margin-top: 72px;
-    padding: 48px 0;
-  }
-  .case-press__row {
-    gap: 28px 32px;
-  }
-  .case-chapter.case-chapter--continued {
-    margin-top: 48px;
-  }
-  .case-chapter--continued .case-chapter__head {
-    display: none;
-  }
-  .case-stats {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-  .case-stats strong {
-    font-size: 56px;
-  }
-  .case-next {
-    margin-top: 88px;
-    padding: 56px var(--gutter) 72px;
-  }
-  @keyframes case-pan {
-    0%, 12% {
-      object-position: 0% 50%;
-    }
-
-    88%, 100% {
-      object-position: 100% 50%;
-    }
-  }
 }
 
 @media (max-width: 480px) {
@@ -1211,6 +1356,121 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
+/* Claremont-Amani DNA frame (Figma 84:11062, 674 × 720). --u is one Figma pixel.
+   The helix is pre-flattened onto the navy, so the grid is laid over it with
+   "lighten": grid lines show on the navy and disappear behind the brighter helix. */
+
+.case-dna {
+  --u: calc(100cqw / 674);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #032449;
+}
+
+.case-dna > img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.case-dna__helix {
+  top: calc(362.77 * var(--u));
+  left: calc(341.56 * var(--u));
+  width: calc(1120 * var(--u));
+  height: calc(972.6 * var(--u));
+  transform: translate(-50%, -50%) rotate(-45deg);
+  animation: dna-drift 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.case-dna__grid {
+  top: calc(-665 * var(--u));
+  left: calc(-285.22 * var(--u));
+  width: calc(2868.5 * var(--u));
+  height: calc(1433.06 * var(--u));
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+/* The helix slides gently along its own axis, turning and swelling slightly */
+
+@keyframes dna-drift {
+  from {
+    transform: translate(-50%, -50%) rotate(-46deg) translateX(calc(-22 * var(--u))) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-44deg) translateX(calc(22 * var(--u))) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-dna__helix {
+    animation: none;
+  }
+}
+
+/* Claremont-Amani pillars carousel (case-study.js startPillars). Each item's --o is its place
+   in the row: 0 centre, ±1 the small outlines either side, ±2 just out of view. */
+
+.case-pillars {
+  --gap: 33cqw;  /* centre to neighbour */
+  --w: 46cqw;    /* width of the centre illustration */
+  --small: 0.48;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #032449;
+}
+
+.case-pillars__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  aspect-ratio: 832 / 664;
+  transform: translate(-50%, -50%) translateX(calc(var(--o) * var(--gap))) scale(var(--small));
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s ease;
+}
+
+.case-pillars__item.is-centre {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.case-pillars__item.is-away {
+  opacity: 0;
+}
+
+.case-pillars__item > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.case-pillars__fill {
+  opacity: 0;
+  transition: opacity 0.9s ease 0.2s;
+}
+
+.is-centre > .case-pillars__fill {
+  opacity: 1;
+}
+
+/* Phones: a squarer frame with a bigger centre piece; the neighbours peek in from the edges */
+
+@media (max-width: 600px) {
+  .case-pillars {
+    --gap: 44cqw;
+    --w: 70cqw;
+    --small: 0.42;
+  }
+}
+
 /* ============================================================
    Portfolio type system, applied over the ported layout
 
@@ -1231,7 +1491,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .case-title { letter-spacing: -2.24px; }
-.case-chapter__title { letter-spacing: -1.6px; }
+/* Studio tracking is -5% at 56px, the same ratio as the landing page's section heads */
+.case-chapter__title { letter-spacing: -2.8px; }
 .case-statement,
 .case-quote p { letter-spacing: -2.24px; }
 
@@ -1267,5 +1528,5 @@ a { color: inherit; text-decoration: none; }
   .case-title { letter-spacing: -1.2px; }
   .case-statement,
   .case-quote p { letter-spacing: -1.2px; }
-  .case-chapter__title { letter-spacing: -0.9px; }
+  .case-chapter__title { letter-spacing: -0.05em; }
 }

@@ -74,6 +74,68 @@
 })();
 
 /* ---------------------------------------------------------
+   Claremont Amany pillars: an endless row of the three
+   illustrations. The centre one is large and filled; its
+   neighbours are small outlines. Every few seconds the row moves
+   one step left. Ported from the studio site's startPillars.
+   --------------------------------------------------------- */
+(function () {
+  var stage = document.querySelector('.case-pillars');
+  if (!stage) return;
+
+  var base = '../../assets/work/claremont-pillars/pillar-';
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = {}; /* keyed by position in the endless row */
+  var step = 0;
+  var timer = null;
+
+  function add(n) {
+    var k = (n % 3) + 1;
+    var el = document.createElement('div');
+    el.className = 'case-pillars__item';
+    el.innerHTML = '<img src="' + base + k + '-stroke.webp" alt="" decoding="async">' +
+      '<img class="case-pillars__fill" src="' + base + k + '-fill.webp" alt="" decoding="async">';
+    el.style.setProperty('--o', n - step);
+    stage.appendChild(el);
+    items[n] = el;
+  }
+
+  function place() {
+    Object.keys(items).forEach(function (n) {
+      var o = n - step;
+      if (o < -2) { items[n].remove(); delete items[n]; return; }
+      items[n].style.setProperty('--o', o);
+      items[n].classList.toggle('is-centre', o === 0);
+      items[n].classList.toggle('is-away', Math.abs(o) > 1);
+    });
+  }
+
+  add(0);
+  add(1);
+  place();
+  if (still) return;
+
+  function next() {
+    /* The newcomer starts out of view on the right; force a layout so it slides in from there */
+    add(step + 2);
+    items[step + 2].classList.add('is-away');
+    void stage.offsetWidth;
+    step++;
+    place();
+  }
+
+  /* Only run while the frame is on screen */
+  new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      if (!timer) timer = setInterval(next, 3400);
+    } else {
+      clearInterval(timer);
+      timer = null;
+    }
+  }).observe(stage);
+})();
+
+/* ---------------------------------------------------------
    Analytics beacon.
 
    Fire-and-forget: sendBeacon hands the payload to the browser, which
